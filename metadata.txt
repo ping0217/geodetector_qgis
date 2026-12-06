@@ -1,0 +1,29 @@
+[general]
+name=GeoDetector 地理探测器
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=Geodetector q-statistic for spatial stratified heterogeneity: factor, interaction, risk and ecological detectors. / 地理探测器：q 统计量归因，含因子、交互、风险、生态四类探测。
+about=Geodetector tests spatial stratified heterogeneity and identifies its driving factors with the q statistic (Wang Jinfeng and Xu Chengdong, Acta Geographica Sinica, 2017, 72(1): 116-134). The q value is the share of the variance of the dependent variable Y explained by the stratification of a factor X; q ranges from 0 to 1 and a larger value means stronger explanatory power. / 地理探测器用 q 统计量衡量某因子解释了因变量空间分异的比例，q 取值 0 到 1，越大解释力越强。
+ Implemented detectors: factor detector (q value with F test significance), interaction detector (whether two factors combined enhance, weaken or act independently), risk detector (t test between strata means) and ecological detector (F test on the difference of explanatory power between two factors). / 四类探测：因子探测（q 值与 F 检验）、交互探测（增强/减弱/独立判定）、风险探测（分层均值 t 检验）、生态探测（两因子解释力差异 F 检验）。
+ Continuous factors support five discretization methods: quantile, equal interval, natural breaks (Jenks), geometric interval and standard deviation. Categorical factors are stratified by their original values. / 连续因子支持分位数、等间距、自然断点（Jenks）、几何间隔、标准差五种离散化；类别因子按原值分层。
+ Input can be a QGIS vector layer (attribute fields) or a CSV / TSV file. Results are shown in the dialog and can be exported as an HTML report, Markdown and JSON. / 输入支持 QGIS 矢量图层或 CSV/TSV，结果可在界面查看并导出 HTML 报告、Markdown 与 JSON。
+ Dependencies: numpy only (already bundled with QGIS). No network access, no data is uploaded, no external binaries. The algorithm is implemented in pure Python plus numpy, without scipy or matplotlib. / 仅依赖 QGIS 自带的 numpy，不联网、不上传数据、不含二进制文件。
+version=1.0.0
+author=ping0217
+email=ping0217@users.noreply.github.com
+license=GNU General Public License v2 or later
+homepage=https://github.com/ping0217/geodetector_qgis
+repository=https://github.com/ping0217/geodetector_qgis
+tracker=https://github.com/ping0217/geodetector_qgis/issues
+category=Vector
+tags=geodetector,q statistic,spatial stratified heterogeneity,spatial analysis,statistics,地理探测器,空间分异
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=False
+changelog=1.0.0 - First release. / 首个版本。
+ Factor, interaction, risk and ecological detectors, with F test significance.
+ Five discretization methods for continuous factors; categorical factors stratified by original values.
+ Vector layer and CSV / TSV input; HTML, Markdown and JSON export.
+ Pure Python plus numpy implementation, no scipy or matplotlib required.
