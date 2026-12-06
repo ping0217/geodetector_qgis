@@ -1,0 +1,43 @@
+[general]
+name=GeoDetector 地理探测器
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=Geodetector q-statistic for spatial stratified heterogeneity: factor, interaction, risk and ecological detectors. / 地理探测器：q 统计量归因，含因子、交互、风险、生态四类探测。
+about=Geodetector tests spatial stratified heterogeneity and identifies its driving factors with the q statistic (Wang Jinfeng and Xu Chengdong, Acta Geographica Sinica, 2017, 72(1): 116-134). The q value is the share of the variance of the dependent variable Y explained by the stratification of a factor X; q ranges from 0 to 1 and a larger value means stronger explanatory power. / 地理探测器用 q 统计量衡量某因子解释了因变量空间分异的比例，q 取值 0 到 1，越大解释力越强。
+ Implemented detectors: factor detector (q value with F test significance), interaction detector (whether two factors combined enhance, weaken or act independently), risk detector (t test between strata means) and ecological detector (F test on the difference of explanatory power between two factors). / 四类探测：因子探测（q 值与 F 检验）、交互探测（增强/减弱/独立判定）、风险探测（分层均值 t 检验）、生态探测（两因子解释力差异 F 检验）。
+ Continuous factors support five discretization methods: quantile, equal interval, natural breaks (Jenks), geometric interval and standard deviation. Categorical factors are stratified by their original values. / 连续因子支持分位数、等间距、自然断点（Jenks）、几何间隔、标准差五种离散化；类别因子按原值分层。
+ Input can be a QGIS vector layer (attribute fields) or a CSV / TSV file. Results are shown in the dialog and can be exported as an HTML report, Markdown and JSON. / 输入支持 QGIS 矢量图层或 CSV/TSV，结果可在界面查看并导出 HTML 报告、Markdown 与 JSON。
+ Dependencies: numpy only (already bundled with QGIS). No network access, no data is uploaded, no external binaries. The algorithm is implemented in pure Python plus numpy, without scipy or matplotlib. / 仅依赖 QGIS 自带的 numpy，不联网、不上传数据、不含二进制文件。
+ The interface and the exported HTML report follow the QGIS language setting: Chinese on a Chinese QGIS, English otherwise. / 界面与导出的 HTML 报告均按 QGIS 语言设置自动切换中英文。
+version=1.0.3
+author=ping0217
+email=3281838197@qq.com
+license=GNU General Public License v2 or later
+homepage=https://github.com/ping0217/geodetector_qgis
+repository=https://github.com/ping0217/geodetector_qgis
+tracker=https://github.com/ping0217/geodetector_qgis/issues
+category=Vector
+tags=geodetector,q statistic,spatial stratified heterogeneity,spatial analysis,statistics,地理探测器,空间分异
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=False
+changelog=1.0.3 - Bilingual HTML report and style fixes. / 双语 HTML 报告与风格修正。
+ The exported HTML report now follows the QGIS language setting: an English QGIS produces a fully English report. / 导出的 HTML 报告按 QGIS 语言设置切换语言，英文界面下产出全英文报告。
+ The discretization column is translated in English mode, for example "分位数·5层" becomes "Quantile · 5 classes". / 英文模式下「分位数·5层」等分层描述会被翻译为英文。
+ p values below 0.001 are now HTML-escaped, which fixes invalid markup in the report table. / 小于 0.001 的 p 值改为 HTML 转义，修正报告表格中的非法标记。
+ Renamed a one-letter loop variable in report.py (flake8 E741); the style check now reports zero findings. / 重命名 report.py 中的单字母循环变量（flake8 E741），风格检查归零。
+ No change to the algorithm or to the numerical results. / 算法与数值结果均未改变。
+ 1.0.2 - English user interface and QGIS 4 / Qt6 compatibility. / 英文界面与 QGIS 4 / Qt6 兼容性。
+ The interface follows the QGIS language setting: Chinese on a Chinese QGIS, English otherwise. / 界面按 QGIS 语言设置自动切换中文与英文。
+ Qt6 enumeration members are now explicitly scoped, so the plugin also runs on QGIS 4. / Qt6 枚举改为显式作用域，可在 QGIS 4 上运行。
+ No change to the algorithm or to the numerical results. / 算法与数值结果均未改变。
+ 1.0.1 - Fixed the findings of the official repository security scan. / 修正官网安全扫描指出的问题。
+ Silent exception handling in the plugin entry point replaced by a QgsMessageLog entry (bandit B110).
+ No functional or algorithmic change. / 无功能与算法变更。
+ 1.0.0 - First release. / 首个版本。
+ Factor, interaction, risk and ecological detectors, with F test significance.
+ Five discretization methods for continuous factors; categorical factors stratified by original values.
+ Vector layer and CSV / TSV input; HTML, Markdown and JSON export.
+ Pure Python plus numpy implementation, no scipy or matplotlib required.
