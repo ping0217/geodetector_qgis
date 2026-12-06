@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 
+from qgis.core import QgsMessageLog
 from qgis.PyQt.QtGui import QIcon
 
 try:  # Qt5：QAction 在 QtWidgets；Qt6 移到了 QtGui
@@ -38,8 +39,11 @@ class GeodetectorPlugin(object):
         if fn is not None:
             try:
                 fn(self.MENU, self.action)
-            except Exception:
-                pass
+            except Exception as exc:  # 菜单接口在部分版本上不可用，降级为工具栏按钮
+                QgsMessageLog.logMessage(
+                    "GeoDetector: 注册菜单失败，仅保留工具栏按钮。{}".format(exc),
+                    "GeoDetector",
+                )
 
     def unload(self):
         if self.action is not None:
@@ -47,8 +51,11 @@ class GeodetectorPlugin(object):
             if fn is not None:
                 try:
                     fn(self.MENU, self.action)
-                except Exception:
-                    pass
+                except Exception as exc:  # 菜单未注册成功时移除会失败，不影响卸载流程
+                    QgsMessageLog.logMessage(
+                        "GeoDetector: 移除菜单失败，忽略。{}".format(exc),
+                        "GeoDetector",
+                    )
             self.iface.removeToolBarIcon(self.action)
             self.action = None
         if self.dialog is not None:

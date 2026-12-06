@@ -8,9 +8,9 @@ about=Geodetector tests spatial stratified heterogeneity and identifies its driv
  Continuous factors support five discretization methods: quantile, equal interval, natural breaks (Jenks), geometric interval and standard deviation. Categorical factors are stratified by their original values. / 连续因子支持分位数、等间距、自然断点（Jenks）、几何间隔、标准差五种离散化；类别因子按原值分层。
  Input can be a QGIS vector layer (attribute fields) or a CSV / TSV file. Results are shown in the dialog and can be exported as an HTML report, Markdown and JSON. / 输入支持 QGIS 矢量图层或 CSV/TSV，结果可在界面查看并导出 HTML 报告、Markdown 与 JSON。
  Dependencies: numpy only (already bundled with QGIS). No network access, no data is uploaded, no external binaries. The algorithm is implemented in pure Python plus numpy, without scipy or matplotlib. / 仅依赖 QGIS 自带的 numpy，不联网、不上传数据、不含二进制文件。
-version=1.0.0
+version=1.0.1
 author=ping0217
-email=ping0217@users.noreply.github.com
+email=3281838197@qq.com
 license=GNU General Public License v2 or later
 homepage=https://github.com/ping0217/geodetector_qgis
 repository=https://github.com/ping0217/geodetector_qgis
@@ -22,7 +22,10 @@ experimental=False
 deprecated=False
 server=False
 hasProcessingProvider=False
-changelog=1.0.0 - First release. / 首个版本。
+changelog=1.0.1 - Fixed the findings of the official repository security scan. / 修正官网安全扫描指出的问题。
+ Silent exception handling in the plugin entry point replaced by a QgsMessageLog entry (bandit B110).
+ No functional or algorithmic change. / 无功能与算法变更。
+ 1.0.0 - First release. / 首个版本。
  Factor, interaction, risk and ecological detectors, with F test significance.
  Five discretization methods for continuous factors; categorical factors stratified by original values.
  Vector layer and CSV / TSV input; HTML, Markdown and JSON export.
